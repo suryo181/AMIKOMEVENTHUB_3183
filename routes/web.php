@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
+use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\TransactionController;
 use App\Http\Controllers\Admin\CategoryController;
 
@@ -18,6 +19,7 @@ Route::get('/my-ticket', [EventController::class, 'ticket'])->name('ticket');
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('events', AdminEventController::class);
+    Route::resource('partners', PartnerController::class);
     Route::get('/transactions', [TransactionController::class, 'index'])->name('transactions.index');
     Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
 });
