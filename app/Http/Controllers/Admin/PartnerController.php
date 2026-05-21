@@ -8,10 +8,15 @@ use Illuminate\Http\Request;
 
 class PartnerController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Memakai pengaturan limit paginasi (10 entri per halaman)
-        $partners = Partner::latest()->paginate(10);
+        $query = Partner::latest();
+
+        if ($request->filled('search')) {
+            $query->where('name', 'LIKE', '%' . $request->search . '%');
+        }
+
+        $partners = $query->paginate(10)->appends($request->only('search'));
         return view('admin.partners.index', compact('partners'));
     }
 

@@ -2,9 +2,22 @@
 
 @section('content')
 <div class="p-6">
-    <div class="flex justify-between items-center mb-6">
-        <h2 class="text-2xl font-bold">Manajemen Partner</h2>
-        <a href="{{ route('admin.partners.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded font-semibold hover:bg-indigo-700">Tambah Partner</a>
+    <div class="flex justify-between items-center gap-4 mb-6 flex-col md:flex-row">
+        <div>
+            <h2 class="text-2xl font-bold">Manajemen Partner</h2>
+            <p class="text-sm text-slate-500 mt-1">Cari partner berdasarkan nama untuk mempercepat pencarian.</p>
+        </div>
+
+        <div class="flex flex-col gap-3 md:flex-row md:items-center">
+            <form action="{{ route('admin.partners.index') }}" method="GET" class="flex items-center gap-2">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari partner..."
+                       class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600">
+                <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-lg font-semibold hover:bg-indigo-700">
+                    Cari
+                </button>
+            </form>
+            <a href="{{ route('admin.partners.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded font-semibold hover:bg-indigo-700">Tambah Partner</a>
+        </div>
     </div>
 
     @if(session('success'))
